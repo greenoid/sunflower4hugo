@@ -1,0 +1,8 @@
+{{- /* Port of the Bootstrap nav walker. Context: dict "name" "page" "ul" (class) "id" "depth" */ -}}
+{{- $name := .name -}}
+{{- $depth := .depth | default 2 -}}
+{{- with index site.Menus $name }}
+<ul{{ with $.id }} id="{{ . }}"{{ end }} class="{{ $.ul }}">
+{{- partial "menu-items.html" (dict "entries" . "page" $.page "menu" $name "level" 0 "depth" $depth) -}}
+</ul>
+{{- end }}

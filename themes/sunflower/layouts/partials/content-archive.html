@@ -1,0 +1,32 @@
+{{- /* Port of template-parts/content-archive.php: post card. */ -}}
+<article class="bg-white archive-article post type-post status-publish hentry{{ if .Params.image }} has-post-thumbnail{{ end }}">
+  <div>
+    {{- if .Params.image }}
+    <div>
+      <a href="{{ .RelPermalink }}" aria-label="Post Thumbnail" rel="bookmark">
+        {{ partial "featured-image.html" (dict "page" . "width" 768 "class" "post-thumbnail wp-post-image" "alt" .Title) }}
+      </a>
+    </div>
+    {{- end }}
+    <div class="p-45">
+      <header class="entry-header mb-2">
+        <div class="entry-meta mb-3">
+          {{ partial "posted-on.html" . }}
+          {{- with .Params.roofline }} <div class="roofline metainfo mb-1">{{ . }}</div>{{ end }}
+        </div>
+        <h2 class="card-title h5 mb-3"><a href="{{ .RelPermalink }}" rel="bookmark">{{ .Title }}</a></h2>
+      </header>
+      <div class="entry-content has-small-font-size">
+        <p>{{ partial "excerpt.html" . }}</p>
+      </div>
+      <footer class="entry-footer">
+        <div class="d-flex flex-row-reverse">
+          <a href="{{ .RelPermalink }}" rel="bookmark" class="h6 continue-reading">
+            <span>{{ i18n "continueReading" }}</span>
+            <img src="{{ "assets/img/arrow-right.svg" | relURL }}" alt="" class="icon-arrow" />
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+</article>

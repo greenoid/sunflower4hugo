@@ -1,0 +1,5 @@
+{{- /* Highlighted headline text (<mark>). Params: bg (palette slug, default klee), color (palette slug, default white) */ -}}
+{{- $pal := partial "palette.html" -}}
+{{- $bg := .Get "bg" | default "klee" -}}
+{{- $color := .Get "color" | default "white" -}}
+<mark style="background-color:{{ index $pal $bg }}" class="has-inline-color has-{{ $color }}-color">{{ .Inner | strings.TrimSpace | safeHTML }}</mark>

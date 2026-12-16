@@ -1,0 +1,13 @@
+{{- /* wp:group. Params: bg (palette slug), align (full|wide), layout (constrained|flex|grid|flow), class */ -}}
+{{- $bg := .Get "bg" -}}
+{{- $classes := slice "wp-block-group" -}}
+{{- with .Get "align" }}{{ $classes = $classes | append (printf "align%s" .) }}{{ end -}}
+{{- with $bg }}{{ $classes = $classes | append (printf "has-%s-background-color" .) "has-background" }}{{ end -}}
+{{- $layout := .Get "layout" | default "constrained" -}}
+{{- $classes = $classes | append (printf "is-layout-%s" $layout) (printf "wp-block-group-is-layout-%s" $layout) -}}
+{{- with .Get "class" }}{{ $classes = $classes | append . }}{{ end -}}
+<div class="{{ delimit $classes " " }}">
+
+{{ .Inner }}
+
+</div>

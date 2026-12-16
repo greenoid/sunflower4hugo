@@ -1,0 +1,24 @@
+<div id="content" class="container">
+  <div class="row">
+    <div class="col-12">
+      <main id="primary" class="site-main archive">
+        {{- partial "archive-header.html" . }}
+        {{- if eq .Kind "term" }}{{ if eq .Data.Plural "categories" }}
+        <div class="filter-button-group mb-5 text-center sunflower-categories"><ul class="wp-block-categories-list wp-block-categories">
+          {{- $current := . }}
+          {{- range site.Taxonomies.categories.Alphabetical }}
+          <li class="cat-item{{ if eq .Page.RelPermalink $current.RelPermalink }} current-cat{{ end }}"><a{{ if eq .Page.RelPermalink $current.RelPermalink }} aria-current="page"{{ end }} href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>
+          {{- end }}
+        </ul></div>
+        {{- end }}{{ end }}
+        {{- $pag := .Paginate (.Pages.ByDate.Reverse) }}
+        {{- if $pag.Pages }}
+          {{- partial "archive-loop.html" (dict "pages" $pag.Pages) }}
+          {{- partial "pagination.html" . }}
+        {{- else }}
+          {{- partial "content-none.html" . }}
+        {{- end }}
+      </main>
+    </div>
+  </div>
+</div>

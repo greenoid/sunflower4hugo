@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div id="content" class="container">
+  <div class="row">
+    <div class="col-12">
+      <main id="primary" class="site-main archive">
+        <header class="page-header text-center"><h1 class="page-title">{{ i18n "notFoundTitle" }}</h1></header>
+        <div class="col-12 text-center mb-5">
+          <p>{{ i18n "notFoundText" }}</p>
+          <p><a class="wp-block-button__link" href="{{ site.Home.RelPermalink }}">{{ i18n "homeLink" }}</a></p>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+{{ end }}

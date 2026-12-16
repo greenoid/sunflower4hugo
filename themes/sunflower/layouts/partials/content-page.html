@@ -1,0 +1,14 @@
+{{- $p := .page -}}
+{{- $styled := $p.Params.styled_layout -}}
+{{- $showThumb := and $p.Params.image (not $p.Params.hide_feature_image) -}}
+<article class="{{ .class }} page type-page status-publish hentry">
+  {{- if not $styled }}
+  <header class="entry-header {{ if $p.Params.image }}has-post-thumbnail{{ else }}has-no-post-thumbnail{{ end }}">
+    <h1 class="page-title">{{ $p.Title }}</h1>
+  </header>
+  {{- end }}
+  {{- if $showThumb }}{{ partial "post-thumbnail.html" (dict "page" $p "styled" $styled "caption" true) }}{{ end }}
+  <div class="entry-content">
+    {{ $p.Content }}
+  </div>
+</article>

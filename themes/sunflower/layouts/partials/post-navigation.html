@@ -1,0 +1,11 @@
+{{- $max := 30 -}}
+<div class="row sunflower-post-navigation">
+  {{- with .PrevInSection }}
+  {{- $t := .Title }}{{ if gt (len ($t | plainify)) $max }}{{ $t = printf "%s…" (substr $t 0 $max) }}{{ end }}
+  <div class="sunflower-post-navigation__prev"><div class="sunflower-post-navigation__item sunflower-post-navigation__item--prev"><a href="{{ .RelPermalink }}"><img src="{{ "assets/img/arrow-left.svg" | relURL }}" alt="" class="icon-arrow icon-arrow--left" />{{ $t }}</a></div></div>
+  {{- end }}
+  {{- with .NextInSection }}
+  {{- $t := .Title }}{{ if gt (len ($t | plainify)) $max }}{{ $t = printf "%s…" (substr $t 0 $max) }}{{ end }}
+  <div class="sunflower-post-navigation__next"><div class="sunflower-post-navigation__item sunflower-post-navigation__item--next"><a href="{{ .RelPermalink }}">{{ $t }}<img src="{{ "assets/img/arrow-right.svg" | relURL }}" alt="" class="icon-arrow icon-arrow--right" /></a></div></div>
+  {{- end }}
+</div>

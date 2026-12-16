@@ -1,0 +1,31 @@
+{{- $page := .page -}}
+{{- $menu := .menu -}}
+{{- $level := .level -}}
+{{- range .entries -}}
+  {{- $isCurrent := $page.IsMenuCurrent $menu . -}}
+  {{- $inTrail := $page.HasMenuCurrent $menu . -}}
+  {{- $hasChildren := and .HasChildren (lt (add $level 1) $.depth) -}}
+  {{- $slug := anchorize (printf "%s-%s" $menu .Name) -}}
+  {{- $classes := slice "menu-item" -}}
+  {{- if $hasChildren }}{{ $classes = $classes | append "menu-item-has-children" "dropdown" }}{{ end -}}
+  {{- if $isCurrent }}{{ $classes = $classes | append "current-menu-item" "active" }}{{ else if $inTrail }}{{ $classes = $classes | append "current-menu-ancestor" "active" }}{{ end -}}
+  {{- $classes = $classes | append "nav-item" -}}
+<li class="{{ delimit $classes " " }}">
+  {{- $aclass := cond (gt $level 0) "dropdown-item" "nav-link" -}}
+  {{- if and $hasChildren (eq $level 0) }}{{ $aclass = "dropdown-toggle nav-link" }}{{ end -}}
+  {{- $target := .Params.target -}}
+  <a{{ if and $hasChildren (eq $level 0) }} id="menu-item-dropdown-{{ $slug }}"{{ end }} itemprop="url" href="{{ .URL }}" class="{{ $aclass }}"
+    {{- with $target }} target="{{ . }}"{{ if eq . "_blank" }} rel="noopener noreferrer"{{ end }}{{ end }}
+    {{- if $isCurrent }} aria-current="page"{{ end }}>
+    {{- with .Params.icon }}<i class="{{ . }}" aria-hidden="true"></i> {{ end -}}
+    <span itemprop="name">{{ .Name }}</span></a>
+  {{- if $hasChildren }}
+  {{- if eq $level 0 }}
+  <button class="toggle submenu-expand submenu-opener" data-toggle-target="dropdown" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"><span class="screen-reader-text">{{ i18n "showSubMenu" }}</span></button>
+  {{- end }}
+  <div class="dropdown-menu dropdown-menu-level-{{ $level }}"><ul{{ if eq $level 0 }} aria-labelledby="menu-item-dropdown-{{ $slug }}"{{ end }}>
+  {{- partial "menu-items.html" (dict "entries" .Children "page" $page "menu" $menu "level" (add $level 1) "depth" $.depth) -}}
+  </ul></div>
+  {{- end -}}
+</li>
+{{ end -}}

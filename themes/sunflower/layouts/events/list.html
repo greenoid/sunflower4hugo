@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{- $s := partial "events-split.html" . -}}
+{{- partial "event-list.html" (dict "events" $s.upcoming "archive" false "title" .Title "description" .Content) -}}
+{{ end }}

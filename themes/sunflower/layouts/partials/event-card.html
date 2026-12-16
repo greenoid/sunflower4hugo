@@ -1,0 +1,36 @@
+{{- /* Port of template-parts/archive-event.php */ -}}
+{{- $t := partial "event-time.html" . -}}
+{{- $tags := .GetTerms "event_tags" -}}
+<a href="{{ .RelPermalink }}" class="event-card{{ range $tags }} {{ .Data.Term | urlize }}{{ end }}" rel="bookmark">
+  <article class="event has-shadow type-sunflower_event status-publish hentry{{ if .Params.image }} has-post-thumbnail{{ end }}">
+    {{- if .Params.image }}
+    <figure class="event-card__media">
+      {{ partial "featured-image.html" (dict "page" . "width" 768 "class" "attachment-post-thumbnail wp-post-image") }}
+    </figure>
+    {{- end }}
+    <div class="p-4">
+      <div>
+        <div class="event-archive-meta">
+          <div class="weekday text-uppercase small">{{ $t.weekday }}</div>
+          <div class="date">
+            <time datetime="{{ $t.from.Format "2006-01-02 15:04" }}">
+              {{- $t.days -}}
+              {{- with $t.time }}<br>{{ . }} {{ i18n "oclock" }}{{ end -}}
+            </time>
+          </div>
+        </div>
+        <div class="mt-2">
+          <header class="entry-header pt-2 pb-2"><span class="h2">{{ .Title }}</span></header>
+        </div>
+      </div>
+      {{- with $tags }}
+      <div class="fst-italic small">{{ range $i, $x := . }}{{ if $i }} | {{ end }}{{ $x.LinkTitle }}{{ end }}</div>
+      {{- end }}
+      {{- with partial "excerpt.html" . }}
+      <div class="entry-summary entry-content event-card__excerpt has-small-font-size"><p>{{ . }}</p></div>
+      {{- end }}
+    </div>
+    <div class="event-card__icon--green"><img src="{{ "assets/img/arrow-right.svg" | relURL }}" alt="" width="20" height="20"></div>
+    <div class="event-card__icon--white"><img src="{{ "assets/img/arrow-right_white.svg" | relURL }}" alt="" width="20" height="20"></div>
+  </article>
+</a>

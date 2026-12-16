@@ -1,0 +1,56 @@
+@use "sass:map";
+
+
+/* Text meant only for screen readers. */
+body,
+html {
+
+    * {
+
+        &:focus, {
+            outline: none;
+            border: none;
+        }
+
+        &:focus-visible {
+            outline: none;
+            border: inherit;
+            box-shadow: 0 0 0 4px map.get($custom-colors, "klee");
+        }
+    }
+}
+
+.screen-reader-text {
+    border: 0;
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute !important;
+    width: 1px;
+    overflow-wrap: normal !important; // Many screen reader and browser combinations announce broken words as they would appear visually.
+
+    &:focus {
+        background-color: $color__background-screen;
+        border-radius: var(--border-radius-small);
+        clip-path: none;
+        color: $color__text-screen;
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 700;
+        height: auto;
+        left: 5px;
+        line-height: normal;
+        padding: 15px 23px 14px;
+        text-decoration: none;
+        top: 5px;
+        width: auto;
+        z-index: 100000; // Above WP toolbar.
+    }
+}
+
+/* Do not show the outline on the skip link target. */
+#primary[tabindex="-1"]:focus {
+    outline: 0;
+}

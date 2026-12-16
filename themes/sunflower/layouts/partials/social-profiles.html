@@ -1,0 +1,5 @@
+{{- with site.Params.socialProfiles -}}
+<div class="sunflower__socials">
+{{- range . }}<a class="social-media-profile" href="{{ .url }}" rel="me" target="_blank" title="{{ .title }}"><i class="{{ .icon }}"></i></a>{{ end -}}
+</div>
+{{- end -}}

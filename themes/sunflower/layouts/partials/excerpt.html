@@ -1,0 +1,10 @@
+{{- $p := . -}}
+{{- $text := "" -}}
+{{- if $p.Params.excerpt }}{{ $text = $p.Params.excerpt }}{{ else if $p.Description }}{{ $text = $p.Description }}{{ else }}{{ $text = $p.Plain }}{{ end -}}
+{{- $words := split (trim ($text | htmlUnescape | replaceRE `\s+` " ") " ") " " -}}
+{{- $n := site.Params.excerptLength | default 25 -}}
+{{- if gt (len $words) $n -}}
+  {{- return (printf "%s …" (delimit (first $n $words) " ")) -}}
+{{- else -}}
+  {{- return (delimit $words " ") -}}
+{{- end -}}

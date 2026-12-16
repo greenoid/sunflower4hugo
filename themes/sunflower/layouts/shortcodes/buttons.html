@@ -1,0 +1,5 @@
+{{- /* wp:buttons. Params: justify (left|center|right) */ -}}
+{{- $j := .Get "justify" -}}
+<div class="wp-block-buttons{{ with $j }} is-content-justification-{{ . }}{{ end }} is-layout-flex wp-block-buttons-is-layout-flex"{{ with $j }} style="justify-content:{{ cond (eq . "left") "flex-start" (cond (eq . "right") "flex-end" "center") }}"{{ end }}>
+{{ .Inner }}
+</div>

@@ -1,0 +1,16 @@
+{{- $c := slice -}}
+{{- if .IsHome }}{{ $c = $c | append "home" }}{{ end -}}
+{{- if eq .Kind "404" }}{{ $c = $c | append "error404" }}{{ end -}}
+{{- if .IsPage -}}
+  {{- $c = $c | append (cond (eq .Section site.Params.eventsSection) "single-sunflower_event" "single") (cond (eq .Section "posts") "single-post" "page") -}}
+{{- else if .IsHome -}}
+  {{- /* home */ -}}
+{{- else if ne .Kind "404" -}}
+  {{- $c = $c | append "archive" -}}
+  {{- if eq .Section site.Params.eventsSection }}{{ $c = $c | append "post-type-archive-sunflower_event" }}{{ end -}}
+{{- end -}}
+{{- $c = $c | append (printf "formstyle-%s" site.Params.formStyle) -}}
+{{- $scheme := site.Params.colorScheme -}}
+{{- $c = $c | append (printf "colorscheme-%s" (cond (eq $scheme "auto") "light" $scheme)) -}}
+{{- $c = $c | append (printf "footer-%s" site.Params.footerLayout) (printf "post-image-%s" site.Params.postImageFormat) -}}
+{{- return (delimit $c " ") -}}

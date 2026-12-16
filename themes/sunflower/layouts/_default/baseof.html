@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}" class="theme--default">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body class="{{ partial "body-class.html" . }}">
+  <div id="page" class="site">
+    <a class="skip-link screen-reader-text" href="#primary">{{ i18n "skipToContent" }}</a>
+    {{- partial "header.html" . -}}
+    {{- block "main" . }}{{ end -}}
+    {{- partial "footer.html" . -}}
+  </div>
+  {{- partial "scripts.html" . -}}
+</body>
+</html>

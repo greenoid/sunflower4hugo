@@ -1,0 +1,14 @@
+{{- $from := time.AsTime .Params.event_from -}}
+{{- $d := dict "@context" "https://schema.org" "@type" "Event" "name" .Title "description" (partial "excerpt.html" .) "startDate" ($from.Format "2006-01-02T15:04:05") -}}
+{{- with .Params.event_until }}{{ $d = merge $d (dict "endDate" ((time.AsTime .).Format "2006-01-02T15:04:05")) }}{{ end -}}
+{{- with .Params.event_organizer }}
+  {{- $org := dict "@type" "Organization" "name" . -}}
+  {{- with $.Params.event_organizer_url }}{{ $org = merge $org (dict "url" .) }}{{ end -}}
+  {{- $d = merge $d (dict "organizer" $org) -}}
+{{- end -}}
+{{- if .Params.event_webinar }}
+  {{- $d = merge $d (dict "eventAttendanceMode" "https://schema.org/OnlineEventAttendanceMode" "location" (dict "@type" "VirtualLocation" "url" .Params.event_webinar)) -}}
+{{- else if .Params.event_location_name }}
+  {{- $d = merge $d (dict "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode" "location" (dict "@type" "Place" "name" .Params.event_location_name "address" (dict "@type" "PostalAddress" "streetAddress" (.Params.event_location_street | default "") "addressLocality" (.Params.event_location_city | default "")))) -}}
+{{- end }}
+<script type="application/ld+json">{{ $d | jsonify | safeJS }}</script>

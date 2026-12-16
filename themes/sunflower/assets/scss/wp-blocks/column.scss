@@ -1,0 +1,103 @@
+
+.wp-block-group {
+
+    &:has(.wp-block-column:nth-child(3)) {
+
+        @include media-breakpoint-down(xl) {
+            max-width: 100%;
+            width: 100%;
+        }
+    }
+
+    &:has(.wp-block-column:nth-child(5)) {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+.wp-block-columns {
+    margin-bottom: 0;
+
+
+    &:has(.wp-block-column:nth-child(3)) {
+
+        @include media-breakpoint-down(xl) {
+            max-width: 100%;
+            width: 100%;
+        }
+    }
+
+    &:has(.wp-block-column:nth-child(5)) {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .wp-block-column {
+
+        .wp-block-group {
+            padding: 0;
+        }
+
+        .wp-block-table {
+
+            td,
+            th {
+                padding: 0.5em 1em;
+            }
+        }
+
+        p,
+        ul {
+
+            &.textbalken {
+                padding: 0 0.5em;
+            }
+        }
+
+        p:empty {
+            display: none;
+        }
+
+        img {
+            object-fit: cover;
+        }
+    }
+
+}
+
+@include media-breakpoint-up(sm) {
+
+    .same-height {
+
+        .wp-block-column {
+
+            .wp-block-image {
+
+                img {
+                    max-height: 200px;
+                }
+            }
+        }
+    }
+}
+
+
+@include media-breakpoint-up(xl) {
+
+    .same-height {
+
+        .wp-block-column {
+
+            .wp-block-image {
+
+                img {
+                    max-height: 230px;
+                }
+            }
+        }
+    }
+
+    .wp-block-column {
+        margin-bottom: 0;
+    }
+}

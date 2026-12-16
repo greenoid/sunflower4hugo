@@ -1,0 +1,17 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('preload');</script>
+{{- $title := cond .IsHome site.Title (printf "%s – %s" .Title site.Title) }}
+<title>{{ $title }}</title>
+{{- with or .Description (and .IsPage (partial "excerpt.html" .)) }}
+<meta name="description" content="{{ . | plainify }}">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- range .AlternativeOutputFormats }}
+{{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
+{{- end }}
+{{- partial "opengraph.html" . }}
+<link rel="icon" href="{{ "assets/img/favicon.ico" | relURL }}" sizes="32x32">
+<link rel="icon" href="{{ "assets/img/sunflower-192.png" | relURL }}" sizes="192x192">
+<link rel="apple-touch-icon" href="{{ "assets/img/sunflower-180.png" | relURL }}">
+{{- partial "css.html" . }}

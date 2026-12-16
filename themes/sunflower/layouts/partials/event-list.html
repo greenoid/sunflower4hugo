@@ -1,0 +1,43 @@
+{{- /* Context: dict "events" (pages) "archive" (bool) "title" "description" "page" */ -}}
+<div id="content" class="container">
+  <div class="row">
+    <div class="col-12">
+      <main id="primary" class="site-main">
+        <header class="page-header">
+          <h1 class="page-title">{{ .title }}</h1>
+        </header>
+
+        <div class="filter-button-group text-center">
+          {{- $eventsHome := site.GetPage (printf "/%s" site.Params.eventsSection) }}
+          {{- if .archive }}
+          <a href="{{ $eventsHome.RelPermalink }}" class="eventlist">{{ i18n "toUpcomingEvents" }}</a>
+          {{- else }}
+          <a class="filter filter-active" href="{{ $eventsHome.RelPermalink }}">{{ i18n "allEvents" }}</a>
+          {{- range site.Taxonomies.event_tags.Alphabetical }}
+          <a class="filter" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+          {{- end }}
+          {{- if site.Params.showEventArchive }}
+          <a href="{{ $eventsHome.RelPermalink }}archive/" class="eventlist">{{ i18n "archive" }}</a>
+          {{- end }}
+          {{- end }}
+        </div>
+
+        {{- with .description }}
+        <div class="archive-description alignwide">{{ . }}</div>
+        {{- end }}
+
+        {{- if .events }}
+        <div class="row event-list alignwide">
+          {{- range .events }}
+          <div class="col-12 col-md-6 col-lg-4 mb-3">
+            {{- partial "event-card.html" . -}}
+          </div>
+          {{- end }}
+        </div>
+        {{- else }}
+        <p class="text-center mb-5">{{ i18n "noEvents" }}</p>
+        {{- end }}
+      </main>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,167 @@
+/*!
+Theme Name: Sunflower 26
+Theme URI: https://sunflower-theme.de
+Author: verdigado eG
+Author URI: https://verdigado.com
+Description: Theme for the German Green Party
+Version: 3.0.15
+Tested up to: 7.1
+Requires PHP: 8.2
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: sunflower
+Tags: BÜNDNIS 90/DIE GRÜNEN
+Update URI: https://sunflower-theme.de/updateserver/sunflower26/
+
+This theme, like WordPress, is licensed under the GPL.
+Use it to make something cool, have fun, and share what you've learned.
+
+sunflower is based on Underscores https://underscores.me/, (C) 2012-2020 Automattic, Inc.
+Underscores is distributed under the terms of the GNU GPL v2 or later.
+
+Normalizing styles have been helped along thanks to the fine work of
+Nicolas Gallagher and Jonathan Neal https://necolas.github.io/normalize.css/
+*/
+
+/*--------------------------------------------------------------
+>>> TABLE OF CONTENTS:
+----------------------------------------------------------------
+# Generic
+	- Normalize
+	- Box sizing
+# Base
+	- Typography
+	- Elements
+	- Links
+	- Forms
+## Layouts
+# Components
+	- Navigation
+	- Posts and pages
+	- Comments
+	- Widgets
+	- Media
+	- Captions
+	- Galleries
+# plugins
+	- Jetpack infinite scroll
+# Utilities
+	- Accessibility
+	- Alignments
+
+--------------------------------------------------------------*/
+
+
+@import "bootstrap/scss/bootstrap";
+@import "variables";
+@import "abstracts/abstracts";
+@import "themes";
+
+
+/*--------------------------------------------------------------
+# Generic
+--------------------------------------------------------------*/
+
+/* Normalize
+--------------------------------------------- */
+@import "generic/normalize";
+
+/* Box sizing
+--------------------------------------------- */
+@import "generic/box-sizing";
+
+/*--------------------------------------------------------------
+# Base
+--------------------------------------------------------------*/
+@import "base/base";
+
+/*--------------------------------------------------------------
+# Layouts
+--------------------------------------------------------------*/
+// Uncomment this line for a sidebar on right side of your content.
+// @import "layouts/content-sidebar";
+// Uncomment this line for a sidebar on left side of your content.
+// @import "layouts/sidebar-content";
+
+/*--------------------------------------------------------------
+# Components
+--------------------------------------------------------------*/
+@import "components/components";
+
+/*--------------------------------------------------------------
+# Plugins
+--------------------------------------------------------------*/
+
+/* Jetpack infinite scroll
+--------------------------------------------- */
+@import "plugins/jetpack/infinite-scroll";
+
+/*--------------------------------------------------------------
+# Utilities
+--------------------------------------------------------------*/
+
+/* Accessibility
+--------------------------------------------- */
+@import "utilities/accessibility";
+
+/* Alignments
+--------------------------------------------- */
+@import "utilities/alignments";
+
+/* Fontawesome
+--------------------------------------------- */
+$fa-font-path: "#{$sunflower-vndr-path}/@fortawesome/fontawesome-free/webfonts";
+
+@import "@fortawesome/fontawesome-free/scss/fontawesome";
+@import "@fortawesome/fontawesome-free/scss/regular";
+@import "@fortawesome/fontawesome-free/scss/solid";
+@import "@fortawesome/fontawesome-free/scss/brands";
+
+/* Fork Awesome for some extra icons (pixelfed, peertube)
+--------------------------------------------- */
+@import "forkawesome";
+
+
+/* Custom
+--------------------------------------------- */
+@import "typography";
+@import "generic";
+@import "header";
+@import "widgets";
+@import "fonts";
+@import "layout";
+@import "footer";
+@import "event";
+@import "navigation";
+@import "archives";
+@import "meta";
+@import "colors";
+@import "single";
+@import "sidebar";
+@import "comments";
+@import "slider";
+@import "wp-blocks/accordion";
+@import "wp-blocks/blocks";
+@import "wp-blocks/cover";
+@import "wp-blocks/details";
+@import "wp-blocks/group";
+@import "wp-blocks/file";
+@import "wp-blocks/person";
+@import "wp-blocks/button";
+@import "wp-blocks/column";
+@import "wp-blocks/gallery";
+@import "wp-blocks/quote";
+@import "wp-blocks/rss";
+@import "wp-blocks/separator";
+@import "wp-blocks/image";
+@import "wp-blocks/pullquote";
+@import "wp-blocks/styled-layout";
+@import "wp-blocks/table";
+@import "wp-blocks/social";
+@import "wp-blocks/latest-posts";
+@import "wp-blocks/media-text";
+@import "wp-blocks/navigation";
+@import "wp-blocks/list";
+@import "accordion";
+@import "calendar";
+@import "design_switcher";

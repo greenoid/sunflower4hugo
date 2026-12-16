@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- if or .Content .Params.styled_layout }}
+{{- $styled := .Params.styled_layout -}}
+<div id="content" class="container {{ if $styled }}styled-layout{{ else }}container-narrow{{ end }}">
+  <div class="row">
+    <div class="col-12">
+      <main id="primary" class="site-main">
+        {{- partial "content-page.html" (dict "page" . "class" "") -}}
+      </main>
+    </div>
+  </div>
+</div>
+{{- else }}
+<div id="content" class="container">
+  <div class="row">
+    <div class="col-12">
+      <main id="primary" class="site-main archive">
+        <header class="page-header">
+          <h1 class="page-title">{{ site.Title }}</h1>
+          {{- with site.Params.description }}<h3 class="archive-description">{{ . }}</h3>{{ end }}
+        </header>
+        {{- $pag := .Paginate (where site.RegularPages "Section" "posts") }}
+        {{- if $pag.Pages }}
+          {{- partial "archive-loop.html" (dict "pages" $pag.Pages) }}
+          {{- partial "pagination.html" . }}
+        {{- else }}
+          {{- partial "content-none.html" . }}
+        {{- end }}
+      </main>
+    </div>
+  </div>
+</div>
+{{- end }}
+{{ end }}

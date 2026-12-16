@@ -1,0 +1,10 @@
+{{- /* Resolve an image name to a Hugo resource. Looks at page resources, then assets/ and assets/images/. Context: dict "page" "name" */ -}}
+{{- $r := "" -}}
+{{- with .name -}}
+  {{- if not (or (hasPrefix . "http://") (hasPrefix . "https://") (hasPrefix . "/")) -}}
+    {{- $r = $.page.Resources.GetMatch . -}}
+    {{- if not $r }}{{ $r = resources.Get . }}{{ end -}}
+    {{- if not $r }}{{ $r = resources.Get (printf "images/%s" .) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $r -}}

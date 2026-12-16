@@ -1,0 +1,22 @@
+{{- /* wp:cover. Params: image, alt, hero (bool, "Sunflower hero" style), bg (palette slug), dim (0-100, default 0 with image / 100 with bg), align (full|wide), height (css), class */ -}}
+{{- $hero := .Get "hero" -}}
+{{- $bg := .Get "bg" -}}
+{{- $image := .Get "image" -}}
+{{- $dim := .Get "dim" | default (cond (ne $bg "") "100" "0") -}}
+{{- $align := .Get "align" -}}
+{{- $classes := slice "wp-block-cover" "is-light" -}}
+{{- if $hero }}{{ $classes = $classes | append "is-style-sunflower-hero" }}{{ end -}}
+{{- if $align }}{{ $classes = $classes | append (printf "align%s" $align) }}{{ end -}}
+{{- with .Get "class" }}{{ $classes = $classes | append . }}{{ end -}}
+<div class="{{ delimit $classes " " }}"{{ with .Get "height" }} style="min-height:{{ . }}"{{ end }}>
+{{- with $image }}
+  {{- $res := partial "image-resource.html" (dict "page" $.Page "name" .) -}}
+  {{- if $res }}{{ $r := $res }}{{ if gt $res.Width 2000 }}{{ $r = $res.Resize "2000x" }}{{ end }}<img class="wp-block-cover__image-background" alt="{{ $.Get "alt" }}" src="{{ $r.RelPermalink }}" width="{{ $r.Width }}" height="{{ $r.Height }}" data-object-fit="cover" decoding="async">
+  {{- else }}<img class="wp-block-cover__image-background" alt="{{ $.Get "alt" }}" src="{{ . | relURL }}" data-object-fit="cover" decoding="async">{{ end -}}
+{{- end -}}
+<span aria-hidden="true" class="wp-block-cover__background{{ with $bg }} has-{{ . }}-background-color{{ end }} has-background-dim-{{ $dim }}{{ if ne $dim "0" }} has-background-dim{{ end }}"></span>
+<div class="wp-block-cover__inner-container is-layout-constrained wp-block-cover-is-layout-constrained">
+
+{{ .Inner }}
+
+</div></div>

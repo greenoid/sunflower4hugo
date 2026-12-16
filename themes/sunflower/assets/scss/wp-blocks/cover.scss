@@ -1,0 +1,829 @@
+@use "sass:map";
+
+// ================================================================
+// Mixins & Placeholders
+// ================================================================
+
+@mixin breakpoint-down($breakpoint) {
+
+    @if $breakpoint == xl {
+
+        @media (max-width: 1200px) {
+            @content;
+        }
+    } @else if $breakpoint == lg {
+
+        @media (max-width: 992px) {
+            @content;
+        }
+    } @else if $breakpoint == md {
+
+        @media (max-width: 768px) {
+            @content;
+        }
+    } @else if $breakpoint == sm {
+
+        @media (max-width: 576px) {
+            @content;
+        }
+    }
+}
+
+@mixin absolute-fill {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+// Height of the hero image band on mobile, where a full viewport height crop
+// would reduce a landscape photo to a narrow vertical slice. Used as both the
+// minimum and the maximum so the band is the same for every aspect ratio and
+// the image is actually cropped to it. The "Bild nicht zuschneiden" toggle
+// lifts both bounds again; see the .sunflower-hero-no-crop rules below.
+$hero-mobile-image-height: 350px;
+
+$concave-svg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38.156677'%3E%3Cpath d='M0,0v10c15.948975,0,28.985107,12.447388,29.938171,28.156677h.061829V0H0Z'/%3E%3C/svg%3E";
+
+@mixin concave-pseudo(
+    $primary-pos,
+    $secondary-pos,
+    $rotate,
+    $size: 30px,
+    $offset-x:0,
+    $offset-y: -28px
+) {
+    content: "";
+
+    @include themed-colorscheme-nested() {
+        background-color: t(background);
+    }
+
+    -webkit-mask-image: url($concave-svg);
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: url($concave-svg);
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+
+    width: $size;
+    height: $size * 1.272;
+    position: absolute;
+    transform: rotate($rotate);
+
+    #{$primary-pos}: $offset-y;
+    #{$secondary-pos}: $offset-x;
+
+    @include breakpoint-down(md) {
+        height: 40px;
+        width: 40px * 1.272;
+        #{$primary-pos}: -30px;
+        #{$secondary-pos}: -10px;
+    }
+}
+
+%hero-inner-base {
+    padding: var(--grid-margin);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+
+    @include themed-colorscheme-nested() {
+        background-color: t(background);
+    }
+
+    @include breakpoint-down(md) {
+        padding: var(--gap-huge) var(--gap-large);
+    }
+}
+
+// ================================================================
+// General cover styles (all covers)
+// ================================================================
+
+.wp-block-cover,
+.entry-content > .wp-block-cover.alignfull {
+    padding: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.wp-block-cover:not(.is-style-sunflower-hero) {
+    border-radius: var(--border-radius-large);
+
+    &.alignfull {
+        border-radius: 0;
+    }
+
+    .wp-block-cover__inner-container {
+
+        > * {
+            padding-left: var(--double-grid-margin);
+            padding-right: var(--double-grid-margin);
+        }
+    }
+}
+
+.wp-block-column {
+
+    .wp-block-cover {
+        overflow: hidden;
+        border-radius: var(--border-radius-medium);
+    }
+}
+
+body main #content .wp-block-cover:not(.is-style-sunflower-hero):has(.wp-block-cover__background) .wp-block-cover__inner-container {
+
+    h1,
+    h2 {
+        color: #fff;
+    }
+}
+
+.wp-block-cover__inner-container {
+
+    .wp-block-group {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .wp-block-image {
+        margin-bottom: 0 !important;
+    }
+
+    &:has(.textbalken) {
+        padding: var(--grid-margin);
+    }
+}
+
+// ================================================================
+// Hero cover – base
+// ================================================================
+
+.entry-content > .wp-block-cover.is-style-sunflower-hero {
+    overflow: hidden;
+    border-radius: var(--border-radius-large);
+    position: relative;
+    transition: 0.3s ease;
+    min-height: 60vh;
+    margin: var(--half-block-spacing) 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+
+    @include breakpoint-down(xl) {
+        min-height: 300px;
+    }
+
+    @include breakpoint-down(md) {
+        height: fit-content !important;
+        display: grid;
+        grid-template-columns: 1fr;
+        min-height: 250px;
+        padding: 0 !important;
+    }
+
+    // -- Background overlay --
+
+    .wp-block-cover__background {
+
+        @include breakpoint-down(md) {
+            grid-row: 1;
+            grid-column: 1;
+        }
+    }
+
+    // -- Background image --
+
+    .wp-block-cover__image-background {
+
+        @include absolute-fill;
+
+        object-fit: cover;
+        z-index: 0;
+
+        @include breakpoint-down(md) {
+            height: auto;
+            position: relative !important;
+            border-radius: var(--border-radius-large) 0;
+            min-height: $hero-mobile-image-height;
+            max-height: $hero-mobile-image-height;
+            grid-row: 1;
+            grid-column: 1;
+        }
+    }
+
+    // -- Inner container (text area) --
+
+    .wp-block-cover__inner-container {
+
+        @extend %hero-inner-base;
+
+        border-radius: 0 var(--border-radius-large) 0 0;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: fit-content;
+        max-width: 70%;
+        padding: 25px 50px 0 25px !important;
+
+        @include breakpoint-down(xl) {
+            max-width: 75%;
+        }
+
+        @include breakpoint-down(lg) {
+            padding: 24px 24px 0 12px;
+        }
+
+        @include breakpoint-down(md) {
+            max-width: 100%;
+            width: 100%;
+            border-radius: 0;
+            padding: var(--double-grid-margin) 0 0 0 !important;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative !important;
+            grid-row: 2;
+            grid-column: 1;
+
+            h1 {
+                margin-top: -32px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            justify-content: flex-start;
+            align-items: flex-start;
+
+            h1 {
+                margin-top: 0;
+            }
+        }
+
+        &:has(> :is(h1, h2, h3, h4)):not(
+            :has(> :not(:is(h1, h2, h3, h4, .wp-block-buttons)))) {
+            padding-top: var(--gap-huge);
+            padding-bottom: var(--gap-huge);
+
+            h1:has(mark),
+            h2:has(mark),
+            h3:has(mark) {
+                text-align: left !important;
+            }
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-align: left;
+            position: relative;
+            left: -8px;
+
+            @include breakpoint-down(lg) {
+                margin-top: 0;
+            }
+        }
+
+        .has-text-align-center,
+        h1,
+        h2 {
+
+            mark:nth-of-type(2) {
+                margin-left: 100px;
+
+                @include media-breakpoint-down(xl) {
+                    margin-left: 85px;
+                }
+
+                @include media-breakpoint-down(md) {
+                    margin-left: 75px;
+                }
+            }
+        }
+
+        .wp-block-buttons {
+            margin-bottom: var(--grid-margin);
+            flex-wrap: wrap;
+
+            @include breakpoint-down(lg) {
+                justify-content: center;
+                width: 100%;
+
+                .wp-block-button {
+                    flex: 1 1 auto;
+                    max-width: 100%;
+                }
+            }
+        }
+
+        &::before {
+
+            @include concave-pseudo(top, left, -180deg);
+        }
+
+        &::after {
+
+            @include concave-pseudo(bottom, right, 180deg, 30px, -29px, -10px);
+
+        }
+    }
+
+    // -- No-creator blur --
+
+    &.no-creator {
+
+        .wp-block-cover__image-background {
+            filter: blur(11px);
+            transition: filter 0.3s ease;
+        }
+    }
+
+    // -- Photo credit --
+
+    .sunflower-photo-credit {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        max-width: 35%;
+        margin: 0 !important;
+        color: inherit;
+        text-align: right;
+        font-size: 12px;
+        line-height: 1.2;
+        padding: 4px calc(var(--gap-small) + var(--border-radius-small)) 4px var(--gap-small);
+        backdrop-filter: blur(25px) saturate(200%);
+        -webkit-backdrop-filter: blur(25px) saturate(200%);
+        background-color: rgba(255, 255, 255, 0.7);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        border-left: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--border-radius-small) 0 0 0;
+        z-index: 1;
+
+        body.formstyle-sharp & {
+            bottom: 0;
+            right: 0;
+            max-width: min(24rem, calc(100% - var(--double-grid-margin)));
+            padding: 3px var(--gap-small);
+            padding-right: var(--gap-small);
+            background-color: rgba(255, 255, 255, 0.82);
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 0;
+            z-index: 21;
+        }
+
+        @include breakpoint-down(xl) {
+            max-width: 30%;
+        }
+
+        @include breakpoint-down(md) {
+            position: relative;
+            bottom: auto;
+            right: auto;
+            max-width: none;
+            border-bottom-right-radius: var(--border-radius-large);
+            grid-row: 1;
+            grid-column: 1;
+            align-self: end;
+            justify-self: end;
+
+            body.formstyle-sharp & {
+                max-width: calc(100% - var(--double-grid-margin));
+                margin: 0 !important;
+                transform: translateY(100%);
+            }
+        }
+    }
+}
+
+// ================================================================
+// Hero cover – first-child overrides
+// ================================================================
+
+.entry-content > :first-child.wp-block-cover.is-style-sunflower-hero {
+    max-width: 100vw;
+    width: calc(100% + var(--double-grid-margin)) !important;
+    margin-left: calc(-1 * var(--grid-margin)) !important;
+    margin-right: calc(-1 * var(--grid-margin)) !important;
+    padding: 0 !important;
+    height: calc(100vh - (2 * var(--grid-margin)));
+
+    @include breakpoint-down(md) {
+        min-height: initial !important;
+        height: fit-content;
+        margin-bottom: 0 !important;
+    }
+
+    body:has(.topmenu) & {
+        height: calc(100vh - ((2 * var(--grid-margin)) + 35px));
+    }
+
+    body:has(.topmenu).topmenu-large & {
+        height: calc(100vh - ((2 * var(--grid-margin)) + 49px));
+    }
+
+    body:has(.topmenu).hamburger-menu & {
+        height: calc(100vh - (2 * var(--grid-margin)));
+    }
+
+    body.admin-bar & {
+        height: calc(100vh - (var(--double-grid-margin) + 32px));
+
+        @include breakpoint-down(md) {
+            height: calc(100vh - (var(--double-grid-margin) + 48px));
+        }
+    }
+}
+
+// Zweiter Regelblock fuer denselben Selektor – Cascade-Reihenfolge
+// bewusst beibehalten: width/margin ueberschreiben die Werte oben.
+.entry-content > .wp-block-cover.is-style-sunflower-hero:first-child {
+    padding: var(--grid-margin);
+    width: 100% !important;
+    margin: var(--grid-margin) 0 var(--half-block-spacing) 0 !important;
+    border-radius: var(--border-radius-large);
+
+    &.alignfull {
+        width: 100%;
+    }
+
+    @include media-breakpoint-down(md) {
+        margin: var(--grid-margin) 0 calc(var(--gap-large) * 2) 0 !important;
+    }
+}
+
+
+.entry-content > .wp-block-cover.is-style-sunflower-hero.sunflower-hero-no-crop {
+    height: auto !important;
+    min-height: 0 !important;
+
+    .wp-block-cover__image-background {
+        position: relative !important;
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        // Lifts the mobile image band, so the image keeps its aspect ratio.
+        max-height: none;
+    }
+}
+
+// -- Hamburger concave corners on hero (scroll with content) --
+// Rounded shapes only. Sharp mode already drops the other concave decorations
+// (.concave-30px and the inner container pseudo elements in _variables.scss),
+// these two were missed. Guarding with :not() rather than .formstyle-rounded
+// on purpose: sunflower_body_classes() only prints a formstyle class when the
+// setting is set, so a site that never chose one has neither class and must
+// keep the rounded default.
+
+body.hamburger-menu:not(.formstyle-sharp) .entry-content > .wp-block-cover.is-style-sunflower-hero:first-child {
+
+    &::before,
+    &::after {
+        content: "";
+        background-color: map.get($custom-colors, "white");
+        -webkit-mask-image: url($concave-svg);
+        -webkit-mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-image: url($concave-svg);
+        mask-size: 100% 100%;
+        mask-repeat: no-repeat;
+        position: absolute;
+        z-index: 10;
+        width: 22px;
+        height: calc(22px * 1.272);
+    }
+
+    // Left of hamburger
+    &::before {
+        right: 62px;
+        top: calc(4.5px - var(--grid-margin));
+    }
+
+    // Below hamburger
+    &::after {
+        right: -1px;
+        top: calc(56.5px - var(--grid-margin));
+    }
+
+}
+
+body.hamburger-menu.colorscheme-green:not(.formstyle-sharp) .entry-content > .wp-block-cover.is-style-sunflower-hero:first-child {
+
+    &::before,
+    &::after {
+        background-color: map.get($custom-colors, "schwarzwald");
+    }
+}
+
+// -- Photo-credit: formstyle-sharp first-child Anpassungen --
+
+@media (min-width: 769px) {
+
+    // The cover reaches the edge of the window by itself now, so the credit
+    // no longer has to be pushed out over the gutter to get there.
+    body.formstyle-sharp .entry-content > :first-child.wp-block-cover.is-style-sunflower-hero .sunflower-photo-credit {
+        right: 0;
+    }
+
+    body.formstyle-sharp .entry-content > :first-child.wp-block-cover.is-style-sunflower-hero:has(.sunflower-photo-credit) .wp-block-cover__inner-container {
+        padding-bottom: calc(var(--grid-margin) + 28px) !important;
+    }
+}
+
+@include breakpoint-down(md) {
+
+    body.formstyle-sharp .entry-content > .wp-block-cover.is-style-sunflower-hero:has(.sunflower-photo-credit) .wp-block-cover__inner-container {
+        padding-top: calc(var(--double-grid-margin) + 28px) !important;
+    }
+
+    // See the rule above the breakpoint: the full bleed makes this pull
+    // over the gutter unnecessary here too.
+    body.formstyle-sharp .entry-content > :first-child.wp-block-cover.is-style-sunflower-hero .sunflower-photo-credit {
+        margin-right: 0 !important;
+    }
+}
+
+// ================================================================
+// Hero cover – formstyle-sharp
+// ================================================================
+// Sharp mode replaces the grid layout from "Hero cover - base" with a block
+// image and the text absolutely positioned on top of it. Every rule here is
+// scoped to body.formstyle-sharp and therefore outranks the unthemed rules
+// above no matter where in the file it sits. Note that the local
+// breakpoint-down() mixin at the top of this file switches at 768px while
+// media-breakpoint-down() from Bootstrap switches at 950px - this section
+// uses the latter throughout.
+
+body.formstyle-sharp {
+
+    #content .entry-content > .wp-block-cover {
+
+        &.alignfull {
+            left: 0;
+            right: 0;
+        }
+
+        img {
+            height: 100% !important;
+            max-height: 100% !important;
+        }
+
+        &__inner-container {
+            width: 100%;
+        }
+    }
+
+    #content .entry-content > :first-child.wp-block-cover.is-style-sunflower-hero {
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            text-align: center !important;
+
+            mark {
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+    }
+
+    #content .entry-content > :first-child.wp-block-cover.is-style-sunflower-hero {
+
+        height: calc(100vh - 85px) !important;
+        margin-top: 85px !important;
+
+        // Full bleed. The content sits in a .col-12 with a gutter of
+        // var(--grid-margin) on either side, so the hero grows by twice that
+        // and pulls itself back out over the gutter. Deliberately not 100vw:
+        // that unit includes the scrollbar and would add a horizontal one.
+        // The base rule pins max-width to 100%, which would otherwise clamp
+        // the extra width away, and the two rules below carry the same
+        // margins because their shorthand would reset the horizontal ones.
+        width: calc(100% + var(--double-grid-margin)) !important;
+        max-width: none !important;
+        margin-left: calc(-1 * var(--grid-margin)) !important;
+        margin-right: calc(-1 * var(--grid-margin)) !important;
+
+        @include media-breakpoint-down(xl) {
+            height: calc(100vh - 70px) !important;
+        }
+
+        @media (max-width: 1200px) {
+            margin-top: 70px !important;
+        }
+
+        @include media-breakpoint-down(md) {
+            display: block !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none;
+            // The mobile header contributes no height: the brand is absolute,
+            // hamburger and right bar are fixed. So this margin-top is the
+            // distance from the top of the page and has to clear both the
+            // brand and the 64px hamburger. Same value as in the
+            // #page:has(.topmenu) rule below, so the layout is identical with
+            // and without a top menu - on mobile the top menu is display:none
+            // anyway, only :has() still sees it.
+            // The horizontal values repeat the full bleed above: a shorthand
+            // would set them back to zero.
+            margin: 100px calc(-1 * var(--grid-margin)) var(--half-block-spacing) !important;
+            width: calc(100% + var(--double-grid-margin)) !important;
+            overflow: hidden;
+        }
+
+
+        justify-content: flex-start !important;
+        flex-direction: column;
+        overflow: visible;
+        left: 0 !important;
+        right: 0;
+        bottom: 0 !important;
+        z-index: 1;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 calc(-1 * var(--grid-margin));
+            z-index: 1;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 100%) !important;
+            pointer-events: none;
+        }
+
+        // The gradient stands in for the overlay WordPress would paint black
+        // by default, which the rule further down hides. So it has to behave
+        // like that overlay instead of adding to it: gone once the editor
+        // picks an overlay colour, because then WordPress renders its own and
+        // both would darken, and gone at an opacity of zero, which is the
+        // editor saying it wants no darkening at all.
+        &:has(> .wp-block-cover__background.has-background-dim-0)::before,
+        &:has(> .wp-block-cover__background[class*="-background-color"])::before,
+        &:has(> .wp-block-cover__background[style*="background-color"])::before {
+            background: none !important;
+        }
+
+        .wp-block-cover__image-background {
+            // Exactly as wide as the cover, no wider. The photo used to get
+            // the grid margin added on both sides, which only made sense
+            // while the cover carried that margin as padding. It does not:
+            // the first-child rule sets padding: 0 !important. So the image
+            // ended up 2 * var(--grid-margin) wider than its cover, and
+            // because the sharp hero sets overflow: visible, those two strips
+            // stuck out past the dimming overlay, which is drawn by
+            // .wp-block-cover__background at the width of the cover.
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 0;
+
+            // Same image band as the rounded layout above, so "Bild nicht
+            // zuschneiden" means the same thing in both form styles. Not
+            // object-fit: contain - that forced the uncropped state on every
+            // hero and left the editor toggle without any effect here, while
+            // a landscape photo shrank until the centred text covered it.
+            @include media-breakpoint-down(md) {
+                height: auto !important;
+                min-height: $hero-mobile-image-height !important;
+                max-height: $hero-mobile-image-height !important;
+            }
+        }
+
+
+        .wp-block-cover__inner-container {
+            position: absolute !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            background-color: initial !important;
+            z-index: 20 !important;
+            margin-bottom: var(--grid-margin);
+            // Cancels the full bleed for the text: the cover now starts at
+            // the edge of the window, and without this the headline would
+            // move out of line with the rest of the page by the gutter it
+            // gained. box-sizing is border-box, so width: 100% still spans
+            // the whole cover.
+            padding-left: var(--grid-margin);
+            padding-right: var(--grid-margin);
+
+            @include media-breakpoint-down(md) {
+                margin-bottom: 0;
+                inset: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .wp-block-buttons {
+                align-items: flex-start;
+                justify-content: center;
+                gap: var(--half-grid-margin);
+
+                .wp-block-button {
+                    width: fit-content;
+                    min-width: 0;
+                    flex: 0 1 auto;
+
+
+                    &__link {
+                        width: fit-content;
+                    }
+                }
+            }
+        }
+    }
+
+    #content .entry-content > :first-child.wp-block-cover.is-style-sunflower-hero.sunflower-hero-no-crop {
+        height: auto !important;
+        min-height: 0 !important;
+
+        img.wp-block-cover__image-background {
+            height: auto !important;
+            max-height: none !important;
+            min-height: 0 !important;
+        }
+    }
+
+    // These four selectors mirror the WordPress rule that paints the overlay
+    // black when no colour was chosen; the hero gradient above replaces it.
+    // The added :not() keeps a custom colour working: WordPress writes those
+    // as an inline style rather than a class, so without it the colour picker
+    // silently did nothing here.
+    #content .entry-content .wp-block-cover .has-background-dim:not([class*="-background-color"]):not([style*="background-color"]),
+    #content .entry-content .wp-block-cover-image .has-background-dim:not([class*="-background-color"]):not([style*="background-color"]),
+    #content .entry-content .wp-block-cover-image.has-background-dim:not([class*="-background-color"]):not([style*="background-color"]),
+    #content .entry-content .wp-block-cover.has-background-dim:not([class*="-background-color"]):not([style*="background-color"]) {
+        display: none;
+    }
+
+    .entry-content > .wp-block-cover:first-child {
+        margin: 80px 0 var(--half-block-spacing) 0 !important;
+        left: 0 !important;
+
+        // Same correction as in the hero block above. A cover that is not a
+        // hero keeps overflow: hidden, so here the surplus was clipped rather
+        // than visible - it only scaled the photo up and cropped it.
+        .wp-block-cover__image-background {
+            margin: 0;
+            width: 100%;
+        }
+    }
+
+    #page:has(.topmenu) #content {
+
+        .entry-content > .wp-block-cover.is-style-sunflower-hero:first-child {
+            // Two IDs put this above the full bleed set further up, so the
+            // horizontal margins have to be repeated here as well.
+            margin: 100px calc(-1 * var(--grid-margin)) var(--half-block-spacing) !important;
+            height: calc(100vh - 180px) !important;
+
+            @include media-breakpoint-down(md) {
+                height: auto !important;
+                min-height: 0 !important;
+            }
+        }
+
+        .entry-content > .wp-block-cover.is-style-sunflower-hero.sunflower-hero-no-crop:first-child {
+            height: auto !important;
+            min-height: 0 !important;
+        }
+    }
+}
+
+// ================================================================
+// Non-hero cover – first-child
+// ================================================================
+
+.entry-content > .wp-block-cover:not(.is-style-sunflower-hero):first-child {
+    margin-top: 50px;
+    margin-bottom: var(--grid-margin);
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: var(--border-radius-large);
+    overflow: hidden;
+    padding: 0;
+
+    .styled-layout & {
+        margin-top: 0;
+    }
+}
+
+// ================================================================
+// Page-level overrides (display-single padding)
+// ================================================================
+
+.styled-layout.wp-singular .display-single:has(.entry-content > .wp-block-cover:first-child) {
+    padding: 0;
+}
+
+.wp-singular .display-single:has(.entry-content > .wp-block-cover.is-style-sunflower-hero:first-child) {
+    padding: 0;
+
+    > .entry-header {
+        display: none;
+    }
+}

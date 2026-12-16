@@ -1,0 +1,18 @@
+{{- /* Sunflower "latest posts" block. Params: count (default 4), category (slug), layout (grid|slider), title, columns (2|3) */ -}}
+{{- $count := .Get "count" | default 4 | int -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- with .Get "category" }}{{ $posts = where $posts "Params.categories" "intersect" (slice .) }}{{ end -}}
+{{- $posts = first $count $posts.ByDate.Reverse -}}
+{{- $layout := .Get "layout" | default "grid" -}}
+<div class="wp-block-group has-background latest-posts latest-posts--{{ $layout }} wp-block-sunflower-latest-posts alignwide">
+  <div class="wp-block-group__inner-container">
+    {{- with .Get "title" }}<h2 class="wp-block-heading has-text-align-left">{{ . }}</h2>{{ end }}
+    <div class="row{{ if eq $layout "slider" }} posts-slider{{ end }}">
+      {{- range $posts }}
+      <div class="{{ if eq $layout "slider" }}col-12{{ else }}col-12 col-md-6{{ with $.Get "columns" }}{{ if eq . "3" }} col-lg-4{{ end }}{{ end }}{{ end }}">
+        {{- partial "content-archive.html" . -}}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</div>

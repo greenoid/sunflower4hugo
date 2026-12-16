@@ -1,0 +1,13 @@
+{{- /* Sunflower "next events" block. Params: count (default 3), title */ -}}
+{{- $s := partial "events-split.html" . -}}
+{{- $ev := first (.Get "count" | default 3 | int) $s.upcoming -}}
+<div class="next-events alignwide">
+  {{- with .Get "title" }}<h2 class="wp-block-heading has-text-align-center">{{ . }}</h2>{{ end }}
+  <div class="row event-list">
+    {{- range $ev }}
+    <div class="col-12 col-md-6 col-lg-4 mb-4">{{ partial "event-card.html" . }}</div>
+    {{- end }}
+  </div>
+  {{- $home := site.GetPage (printf "/%s" site.Params.eventsSection) }}
+  <div class="d-flex flex-wrap justify-content-center gap-3"><div class="wp-block-button text-center"><a class="wp-block-button__link" href="{{ $home.RelPermalink }}">{{ i18n "allEvents" }}</a></div></div>
+</div>

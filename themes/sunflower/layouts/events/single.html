@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- $t := partial "event-time.html" . -}}
+{{- $styled := false -}}
+{{- $meta := slice -}}
+{{- $m := printf `<div class="text-uppercase weekday">%s</div><div class="date mb-2">%s</div>` $t.weekday $t.days -}}
+{{- with $t.time }}{{ $m = printf `%s<div class="time mt-2 mb-2">%s %s</div>` $m . (i18n "oclock") }}{{ end -}}
+{{- $loc := slice -}}
+{{- range (slice .Params.event_location_name .Params.event_location_street .Params.event_location_city) -}}
+  {{- if . }}{{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}{{ $loc = $loc | append (printf `<i class="fa-solid fa-location-dot"></i><a href="%s" class="location" target="_blank" rel="noopener">%s</a>` . (i18n "locationLink")) }}{{ else }}{{ $loc = $loc | append (. | htmlEscape) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- if $loc }}{{ $m = printf `%s<div class="mt-2 mb-2">%s</div>` $m (delimit $loc "<br>") }}{{ end -}}
+{{- with .Params.event_webinar }}{{ $m = printf `%s<div class="mt-1 mb-1"><a href="%s" target="_blank" rel="noopener">%s</a></div>` $m . (i18n "webinarLink") }}{{ end -}}
+{{- with .Params.event_organizer -}}
+  {{- if $.Params.event_organizer_url }}{{ $m = printf `%s<div class="mt-1 mb-1">%s <a href="%s" target="_blank" rel="noopener">%s</a></div>` $m (i18n "organizedBy") $.Params.event_organizer_url (. | htmlEscape) }}
+  {{- else }}{{ $m = printf `%s<div class="mt-1 mb-1">%s %s</div>` $m (i18n "organizedBy") (. | htmlEscape) }}{{ end -}}
+{{- end -}}
+{{- partial "event-json-ld.html" . -}}
+<div id="content" class="container container-narrow">
+  <div class="row">
+    <div class="col-12">
+      <main id="primary" class="site-main">
+        {{- partial "content.html" (dict "page" . "class" "display-single" "metadata" ($m | safeHTML)) -}}
+      </main>
+    </div>
+  </div>
+</div>
+{{ end }}

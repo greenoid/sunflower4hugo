@@ -1,0 +1,16 @@
+{{- /* wp:media-text. Params: image, alt, align (default wide), position (left|right), fill (bool) */ -}}
+{{- $classes := slice "wp-block-media-text" (printf "align%s" (.Get "align" | default "wide")) "is-stacked-on-mobile" -}}
+{{- if eq (.Get "position") "right" }}{{ $classes = $classes | append "has-media-on-the-right" }}{{ end -}}
+{{- if .Get "fill" }}{{ $classes = $classes | append "is-image-fill" }}{{ end -}}
+{{- with .Get "class" }}{{ $classes = $classes | append . }}{{ end -}}
+<div class="{{ delimit $classes " " }}"><figure class="wp-block-media-text__media">
+{{- with .Get "image" }}
+  {{- $res := partial "image-resource.html" (dict "page" $.Page "name" .) -}}
+  {{- if $res }}{{ $r := $res }}{{ if gt $res.Width 1024 }}{{ $r = $res.Resize "1024x" }}{{ end }}<img decoding="async" width="{{ $r.Width }}" height="{{ $r.Height }}" src="{{ $r.RelPermalink }}" alt="{{ $.Get "alt" }}" class="size-full">
+  {{- else }}<img decoding="async" src="{{ . | relURL }}" alt="{{ $.Get "alt" }}" class="size-full">{{ end -}}
+{{- end -}}
+</figure><div class="wp-block-media-text__content">
+
+{{ .Inner }}
+
+</div></div>

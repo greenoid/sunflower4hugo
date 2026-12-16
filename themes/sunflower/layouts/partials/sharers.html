@@ -1,0 +1,11 @@
+{{- $s := site.Params.sharers -}}
+{{- $title := .Title -}}
+{{- $url := .Permalink -}}
+{{- if or $s.facebook $s.linkedin $s.whatsapp $s.mail }}
+<div class="social-media-sharers mb-5">
+{{- if $s.facebook }}<a href="https://www.facebook.com/sharer/sharer.php?u={{ $url | urlquery }}" target="_blank" rel="noopener" title="{{ i18n "shareOnFacebook" }}" class="sharer"><i class="fab fa-facebook-f"></i></a> {{ end -}}
+{{- if $s.linkedin }}<a href="https://www.linkedin.com/feed/?shareActive=true&shareUrl={{ $url | urlquery }}&text={{ $title | urlquery }}" target="_blank" rel="noopener" title="{{ i18n "shareOnLinkedin" }}" class="sharer"><i class="fab fa-linkedin-in"></i></a> {{ end -}}
+{{- if $s.whatsapp }}<a href="https://wa.me/?text={{ printf "%s %s" $title $url | urlquery }}" target="_blank" rel="noopener" title="{{ i18n "shareOnWhatsapp" }}" class="sharer"><i class="fab fa-whatsapp"></i></a> {{ end -}}
+{{- if $s.mail }}<a href="mailto:?subject={{ $title | urlquery }}&body={{ $url | urlquery }}" title="{{ i18n "shareByMail" }}" class="sharer"><i class="fas fa-envelope"></i></a>{{ end -}}
+</div>
+{{- end -}}

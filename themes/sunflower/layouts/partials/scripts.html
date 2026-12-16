@@ -1,0 +1,6 @@
+{{- $js := slice (resources.Get "js/sunflower.js") (resources.Get "js/fade.js") -}}
+{{- if eq site.Params.colorScheme "auto" }}{{ $js = $js | append (resources.Get "js/auto-dark.js") }}{{ end -}}
+{{- $bundle := $js | resources.Concat "js/sunflower.js" -}}
+{{- if hugo.IsProduction }}{{ $bundle = $bundle | minify | fingerprint }}{{ end -}}
+<script src="{{ "assets/vndr/bootstrap/dist/js/bootstrap.bundle.min.js" | relURL }}" defer></script>
+<script src="{{ $bundle.RelPermalink }}" defer></script>

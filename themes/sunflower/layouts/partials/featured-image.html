@@ -1,0 +1,21 @@
+{{- /* Context: dict "page" "width" (int) "class" "alt" "eager" (bool). Renders nothing when the page has no image. */ -}}
+{{- $page := .page -}}
+{{- $name := $page.Params.image -}}
+{{- with $name -}}
+  {{- $res := partial "image-resource.html" (dict "page" $page "name" $name) -}}
+  {{- $width := $.width | default 768 -}}
+  {{- $loading := cond ($.eager | default false) "eager" "lazy" -}}
+  {{- if and $res (ne $res.MediaType.SubType "svg") (ne $res.MediaType.SubType "gif") -}}
+    {{- $small := $res -}}
+    {{- if gt $res.Width $width }}{{ $small = $res.Resize (printf "%dx" $width) }}{{ end -}}
+    {{- $srcset := slice -}}
+    {{- range (slice 480 768 1024 1536 2000) -}}
+      {{- if and (lt . $res.Width) (le . (mul $width 2)) }}{{ $srcset = $srcset | append (printf "%s %dw" (($res.Resize (printf "%dx" .)).RelPermalink) .) }}{{ end -}}
+    {{- end -}}
+    <img src="{{ $small.RelPermalink }}"{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: {{ $width }}px) 100vw, {{ $width }}px"{{ end }} width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $.alt }}" class="{{ $.class }}" loading="{{ $loading }}" decoding="async">
+  {{- else if $res -}}
+    <img src="{{ $res.RelPermalink }}" alt="{{ $.alt }}" class="{{ $.class }}" loading="{{ $loading }}" decoding="async">
+  {{- else -}}
+    <img src="{{ . | relURL }}" alt="{{ $.alt }}" class="{{ $.class }}" loading="{{ $loading }}" decoding="async">
+  {{- end -}}
+{{- end -}}

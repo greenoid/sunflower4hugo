@@ -1,0 +1,56 @@
+@use "sass:map";
+
+.entry-content > .wp-block-pullquote {
+    padding: 0;
+}
+
+.wp-block-quote {
+    padding: var(--grid-margin);
+
+    p {
+
+        font-size: 23px;
+        position: relative;
+    }
+
+    cite {
+        font-style: normal;
+        font-size: $small-font-size;
+    }
+}
+
+blockquote,
+blockquote.wp-block-quote {
+    margin: calc(var(--grid-margin) + 4px) 0 var(--grid-margin) 0;
+    border-radius: var(--border-radius-medium);
+    padding: calc(var(--grid-margin) - 5px) var(--grid-margin) calc(var(--grid-margin) - 2px) var(--grid-margin);
+    font-size: 21px;
+    font-family: var(--wp--preset--font-family--gruenetypeneue);
+    color: map.get($custom-colors, "tanne");
+
+    &:nth-of-type(odd) {
+        background-color: map.get($custom-colors, "sand");
+    }
+
+    &:nth-of-type(even) {
+        background-color: map.get($custom-colors, "gruener-sand");
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+/*
+ * The quote carries a background, so its inner padding has to come from the
+ * element itself. The generic layout rule for direct children of .entry-content
+ * sets padding-left/right as longhands at a higher specificity than
+ * blockquote.wp-block-quote, which silently flattens the padding above - to
+ * var(--grid-margin) below 782px, and to zero below 481px, where the text then
+ * touches the edge of the box. Repeating the selector plus the element wins the
+ * horizontal padding back at every breakpoint.
+ */
+.entry-content > blockquote:not(.alignwide):not(.alignfull) {
+    padding-left: var(--grid-margin);
+    padding-right: var(--grid-margin);
+}

@@ -1,0 +1,32 @@
+# Default configuration of the Sunflower theme. Override in the site's hugo.toml.
+
+[params]
+  # Tagline shown below the site title in the header
+  description = ""
+
+  # Design (see "Theme variant" in the WordPress settings)
+  colorScheme = "light"         # light | green | auto
+  formStyle = "rounded"         # rounded | sharp
+  footerLayout = "sand"         # sand | green
+  postImageFormat = "modern"    # modern | flexible
+
+  # Layout
+  showRelatedPosts = false
+  showAuthor = false
+  hidePrevNext = false
+  headerSocialMedia = true
+  showSunflowerLogo = true      # sunflower logo in the header when no custom logo is set
+  logo = ""                     # custom header logo (path in assets/ or static/)
+  excerptLength = 25            # words, used when a page has no summary
+  mediaCreator = "optional"     # disabled | optional | required | strict
+  schemaOrg = true              # WebSite JSON-LD
+  openGraphFallbackImage = ""   # image used for og:image when a page has none
+  eventsSection = "events"      # content section holding the events
+  showEventArchive = true
+
+  [params.sharers]
+    facebook = false
+    linkedin = false
+    whatsapp = false
+    mastodon = false
+    mail = false

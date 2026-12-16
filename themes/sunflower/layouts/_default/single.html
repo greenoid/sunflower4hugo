@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $styled := .Params.styled_layout -}}
+<div id="content" class="container {{ if $styled }}styled-layout{{ else }}container-narrow{{ end }}">
+  <div class="row">
+    <div class="col-12">
+      <main id="primary" class="site-main">
+        {{- if eq .Section "posts" }}
+        {{- partial "content.html" (dict "page" . "class" "display-single") -}}
+        {{- else }}
+        {{- partial "content-page.html" (dict "page" . "class" "display-single") -}}
+        {{- end }}
+      </main>
+    </div>
+  </div>
+  {{- if and (eq .Section "posts") (not site.Params.hidePrevNext) }}
+  {{- partial "post-navigation.html" . }}
+  {{- end }}
+  {{- if and (eq .Section "posts") site.Params.showRelatedPosts }}
+  {{- partial "related-posts.html" . }}
+  {{- end }}
+</div>
+{{ end }}

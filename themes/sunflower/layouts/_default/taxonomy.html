@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- if and (eq .Kind "term") (eq .Data.Plural "event_tags") }}
+{{- $s := partial "events-split.html" . -}}
+{{- $ev := slice -}}
+{{- $term := .Page -}}
+{{- range $s.upcoming }}{{ $e := . }}{{ range $term.Pages }}{{ if eq .RelPermalink $e.RelPermalink }}{{ $ev = $ev | append $e }}{{ end }}{{ end }}{{ end -}}
+{{- partial "event-list.html" (dict "events" $ev "archive" false "title" (i18n "events") "description" "") -}}
+{{- else if eq .Kind "term" }}
+{{ partial "archive-page.html" . }}
+{{- else }}
+<div id="content" class="container">
+  <div class="row">
+    <div class="col-12">
+      <main id="primary" class="site-main archive">
+        <header class="page-header"><h1 class="page-title">{{ .Title }}</h1></header>
+        <div class="filter-button-group mb-5 text-center sunflower-categories"><ul class="wp-block-categories-list wp-block-categories">
+          {{- range .Data.Terms.Alphabetical }}
+          <li class="cat-item"><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} ({{ .Count }})</a></li>
+          {{- end }}
+        </ul></div>
+      </main>
+    </div>
+  </div>
+</div>
+{{- end }}
+{{ end }}

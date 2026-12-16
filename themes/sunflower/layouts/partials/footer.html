@@ -1,0 +1,44 @@
+<footer id="colophon" class="site-footer">
+  <div class="container site-info">
+    <div class="site-footer__content">
+      <div class="d-flex justify-content-between w-100 site-footer__content--top">
+        <div class="vendorflex row">
+          <p class="small">
+            {{ site.Title }} {{ i18n "poweredBy" }} <a href="https://sunflower-theme.de" target="_blank" rel="noopener">sunflower</a> &dash; {{ i18n "offeredBy" }}
+            <span class="nobr"><a href="https://verdigado.com/" target="_blank" rel="noopener">verdigado eG</a></span>
+          </p>
+        </div>
+
+        <div class="footermenu-1">
+          <nav class="navbar navbar-top navbar-expand-md">
+            {{- partial "menu.html" (dict "name" "footer2" "page" . "ul" "navbar-nav small" "id" "footer2" "depth" 1) -}}
+          </nav>
+        </div>
+
+        <div class="footermenu-2">
+          <nav class="navbar navbar-top navbar-expand-md">
+            <div>
+              {{- partial "menu.html" (dict "name" "footer1" "page" . "ul" "navbar-nav small" "id" "footer1" "depth" 1) -}}
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <div class="d-flex w-100 justify-content-between site-footer__content--bottom">
+        <div class="d-flex">
+          {{- with partial "social-profiles.html" . }}{{ . }}{{ else }}<div class="sunflower__socials"></div>{{ end }}
+        </div>
+        <div class="footerlogo">
+          {{ partial "svg.html" "img/concave.svg" }}
+          {{- $scheme := site.Params.colorScheme }}
+          {{- if eq $scheme "auto" }}
+          <picture><source srcset="{{ "assets/img/logo-diegruenen-auf-tanne.svg" | relURL }}" media="(prefers-color-scheme: dark)"><img src="{{ "assets/img/logo-diegruenen.svg" | relURL }}" class="img-fluid default-logo" alt="{{ i18n "logoAlt" }}"></picture>
+          {{- else }}
+          <img src="{{ cond (eq $scheme "light") "assets/img/logo-diegruenen.svg" "assets/img/logo-diegruenen-auf-tanne.svg" | relURL }}" class="img-fluid default-logo" alt="{{ i18n "logoAlt" }}">
+          {{- end }}
+          {{ partial "svg.html" "img/concave.svg" }}
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

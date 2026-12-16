@@ -1,0 +1,17 @@
+name = "Sunflower 26"
+license = "GPL-2.0-or-later"
+licenselink = "https://github.com/verdigado/sunflower/blob/main/LICENSE"
+description = "Hugo port of the Sunflower 26 WordPress theme for BÜNDNIS 90/DIE GRÜNEN"
+homepage = "https://sunflower-theme.de"
+tags = ["blog", "responsive", "accessibility", "german", "politics"]
+features = ["menus", "taxonomies", "events", "dark mode", "shortcodes"]
+min_version = "0.158.0"
+
+[author]
+  name = "verdigado eG (original WordPress theme); Hugo port"
+  homepage = "https://verdigado.com"
+
+[original]
+  name = "Sunflower 26 for WordPress"
+  homepage = "https://sunflower-theme.de"
+  repo = "https://github.com/verdigado/sunflower"

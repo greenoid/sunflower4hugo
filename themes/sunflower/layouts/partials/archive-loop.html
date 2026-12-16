@@ -1,0 +1,8 @@
+{{- /* Context: dict "pages" ... */ -}}
+<div class="archive-loop alignwide row"{{ if eq site.Params.postImageFormat "flexible" }} data-masonry='{"percentPosition": true}'{{ end }}>
+  {{- range .pages }}
+  <div class="col-md-6">
+    {{- partial "content-archive.html" . -}}
+  </div>
+  {{- end }}
+</div>

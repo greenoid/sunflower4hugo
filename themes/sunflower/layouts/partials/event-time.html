@@ -1,0 +1,37 @@
+{{- /* Port of sunflower_prepare_event_time_data(). Returns dict: weekday, days, time. */ -}}
+{{- $from := time.AsTime .Params.event_from -}}
+{{- $hasUntil := and .Params.event_until true -}}
+{{- $until := $from -}}
+{{- if $hasUntil }}{{ $until = time.AsTime .Params.event_until }}{{ end -}}
+{{- $moreDays := and $hasUntil (ne ($from.Format "20060102") ($until.Format "20060102")) -}}
+{{- $weekday := $from | time.Format "Monday" -}}
+{{- if $moreDays }}{{ $weekday = printf "%s – %s" $weekday ($until | time.Format "Monday") }}{{ end -}}
+{{- $fromdate := $from.Format "02.01.2006" -}}
+{{- $untildate := "" -}}
+{{- $untiltime := "" -}}
+{{- if $hasUntil -}}
+  {{- $untildate = printf " – %s" ($until.Format "02.01.2006") -}}
+  {{- if eq ($from.Format "02.01.2006") ($until.Format "02.01.2006") -}}
+    {{- $untildate = "" -}}
+  {{- else if eq ($until.Format "15:04") "00:00" -}}
+    {{- if eq ($until.Format "2006-01-02") ($from.AddDate 0 0 1 | time.Format "2006-01-02") -}}
+      {{- $weekday = $from | time.Format "Monday" -}}
+      {{- $untildate = "" -}}
+    {{- else -}}
+      {{- $prev := $until.Add (time.ParseDuration "-1s") -}}
+      {{- $weekday = $from | time.Format "Monday" -}}
+      {{- if $moreDays }}{{ $weekday = printf "%s – %s" $weekday ($prev | time.Format "Monday") }}{{ end -}}
+      {{- $untildate = printf " – %s" ($prev.Format "02.01.2006") -}}
+    {{- end -}}
+  {{- else if eq ($from.Format "01") ($until.Format "01") -}}
+    {{- $fromdate = $from.Format "02." -}}
+  {{- else if eq ($from.Format "2006") ($until.Format "2006") -}}
+    {{- $fromdate = $from.Format "02.01." -}}
+  {{- end -}}
+  {{- $untiltime = printf "– %s" ($until.Format "15:04") -}}
+{{- end -}}
+{{- $timeStr := "" -}}
+{{- if and (ne ($from.Format "15:04") "00:00") (not .Params.event_whole_day) -}}
+  {{- $timeStr = printf "%s %s" ($from.Format "15:04") $untiltime | strings.TrimSpace -}}
+{{- end -}}
+{{- return (dict "weekday" $weekday "days" (printf "%s%s" $fromdate $untildate) "time" $timeStr "from" $from) -}}

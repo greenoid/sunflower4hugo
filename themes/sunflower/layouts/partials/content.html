@@ -1,0 +1,63 @@
+{{- /* Port of template-parts/content.php. Context: dict "page" "class" "metadata" (html) */ -}}
+{{- $p := .page -}}
+{{- $isEvent := eq $p.Section site.Params.eventsSection -}}
+{{- $isPost := eq $p.Section "posts" -}}
+{{- $styled := and $p.Params.styled_layout (not $isEvent) -}}
+{{- $showThumb := and $p.Params.image (not $p.Params.hide_feature_image) -}}
+{{- $class := .class -}}
+{{- if not (strings.TrimSpace $p.RawContent) }}{{ $class = printf "%s content-empty" $class }}{{ end -}}
+<article class="{{ $class }} {{ if $isPost }}post type-post{{ else }}type-sunflower_event{{ end }} status-publish hentry{{ if $showThumb }} has-post-thumbnail{{ end }}">
+  {{- if not $styled }}
+  <header class="entry-header {{ if $showThumb }}has-post-thumbnail{{ else }}has-no-post-thumbnail{{ end }}">
+    <div class="row position-relative">
+      <div class="col-12">
+        {{- if $p.IsPage }}
+        <h1 class="entry-title">{{ $p.Title }}</h1>
+        {{- else }}
+        <h2 class="entry-title"><a href="{{ $p.RelPermalink }}" rel="bookmark">{{ $p.Title }}</a></h2>
+        {{- end }}
+      </div>
+    </div>
+  </header>
+  {{- end }}
+
+  {{- if $showThumb }}{{ partial "post-thumbnail.html" (dict "page" $p "styled" $styled "caption" true) }}{{ end }}
+
+  {{- if $isPost }}
+  <div class="entry-meta">
+    {{ partial "posted-on.html" $p }}
+    {{- if and site.Params.showAuthor $p.Params.author }}<span class="byline"> | <span class="author vcard metainfo">{{ $p.Params.author }}</span></span>{{ end }}
+    {{- with $p.Params.roofline }} | <div class="sunflower_post_meta metainfo">{{ . }}</div>{{ end }}
+  </div>
+  {{- end }}
+
+  <div class="row">
+    <div class="entry-content">
+      {{ $p.Content }}
+    </div>
+    {{- with .metadata }}
+    <aside class="metabox small">{{ . }}</aside>
+    {{- end }}
+  </div>
+
+  <div class="row">
+    <footer class="entry-footer mt-4">
+      <div class="d-flex mt-2 mb-2">
+        {{- partial "sharers.html" $p }}
+        <div>
+          {{- if $isPost }}
+          {{- $cats := $p.GetTerms "categories" }}
+          {{- with $cats }}
+          <span class="cat-links small">{{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}" rel="category tag">{{ $c.LinkTitle }}</a>{{ end }}</span>
+          {{- end }}
+          {{- $tags := $p.GetTerms "tags" }}
+          {{- if and $cats $tags }}<br>{{ end }}
+          {{- with $tags }}
+          <span class="tags-links small">{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}" rel="tag">{{ $t.LinkTitle }}</a>{{ end }}</span>
+          {{- end }}
+          {{- end }}
+        </div>
+      </div>
+    </footer>
+  </div>
+</article>

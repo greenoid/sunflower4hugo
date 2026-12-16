@@ -1,0 +1,5 @@
+{{- /* wp:button. Params: href, style ("outline"), icon (Font Awesome classes), target, class. Inner = label. */ -}}
+{{- $classes := slice "wp-block-button" -}}
+{{- if eq (.Get "style") "outline" }}{{ $classes = $classes | append "is-style-outline" }}{{ end -}}
+{{- with .Get "class" }}{{ $classes = $classes | append . }}{{ end -}}
+<div class="{{ delimit $classes " " }}"><a class="wp-block-button__link wp-element-button{{ with .Get "icon" }} {{ . }}{{ end }}" href="{{ .Get "href" }}"{{ with .Get "target" }} target="{{ . }}" rel="noreferrer noopener"{{ end }}>{{ .Inner | strings.TrimSpace | safeHTML }}</a></div>

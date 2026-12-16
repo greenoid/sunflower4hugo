@@ -1,0 +1,17 @@
+{{- /* Port of sunflower_post_thumbnail() for singular views. Context: dict "page" "styled" "caption" */ -}}
+{{- $p := .page -}}
+{{- $mc := site.Params.mediaCreator | default "optional" -}}
+{{- $creator := cond (ne $mc "disabled") $p.Params.image_creator "" -}}
+{{- $imgClass := "w-100 border-radius wp-post-image" -}}
+{{- if and (eq $mc "strict") (not $creator) }}{{ $imgClass = printf "%s no-creator" $imgClass }}{{ end -}}
+{{- with $p.Params.image }}
+<figure class="post-thumbnail{{ if $.styled }} mt-1{{ end }}">
+  {{ partial "featured-image.html" (dict "page" $p "width" 2000 "class" $imgClass "alt" ($p.Params.image_alt | default "") "eager" true) }}
+  {{- if $.caption }}
+  {{- $parts := slice -}}
+  {{- with $creator }}{{ $parts = $parts | append . }}{{ end -}}
+  {{- with $p.Params.image_caption }}{{ $parts = $parts | append . }}{{ end -}}
+  {{- with delimit $parts " | " }}<figcaption>{{ . | safeHTML }}</figcaption>{{ end }}
+  {{- end }}
+</figure>
+{{- end }}

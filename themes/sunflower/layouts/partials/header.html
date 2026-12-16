@@ -1,0 +1,50 @@
+{{- if site.Menus.top }}
+<div class="topmenu">
+  <div class="container-fluid">
+    <nav class="navbar navbar-expand-lg py-0" aria-label="{{ i18n "topMenu" }}">
+      <div class="navbar-collapse">
+        {{- partial "menu.html" (dict "name" "top" "page" . "ul" "navbar-nav nav flex-row" "depth" 1) -}}
+      </div>
+    </nav>
+  </div>
+</div>
+{{- end }}
+<header class="top-bar">
+  <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap">
+    <a href="{{ site.Home.RelPermalink }}" class="brand-left branding d-flex flex-column text-center">
+      <div class="label-top skew-box">{{ site.Title }}</div>
+      {{- with site.Params.description }}
+      <div class="label-bottom skew-box">{{ . }}</div>
+      {{- end }}
+    </a>
+
+    <div class="right-bar menubar nav-center d-flex align-items-center flex-wrap justify-content-center">
+      {{ partial "svg.html" "img/concave.svg" }}
+      <div class="right-bar__content">
+        {{- if site.Params.logo }}
+        {{- $logo := partial "image-resource.html" (dict "page" . "name" site.Params.logo) }}
+        <a href="{{ site.Home.RelPermalink }}" class="custom-logo-link" rel="home"><img src="{{ with $logo }}{{ .RelPermalink }}{{ else }}{{ site.Params.logo | relURL }}{{ end }}" class="custom-logo" alt="{{ site.Title }}"></a>
+        {{- else if site.Params.showSunflowerLogo }}
+        <a href="{{ site.Home.RelPermalink }}" rel="home" class="logo-background">
+          {{ partial "svg.html" "img/sunflower-3.0.svg" }}
+        </a>
+        {{- end }}
+        <nav class="main-menu navbar-main navbar-expand-lg">
+          {{- partial "menu.html" (dict "name" "main" "page" . "ul" "nav navbar-nav" "id" "mainmenu" "depth" 2) -}}
+        </nav>
+      </div>
+      {{ partial "svg.html" "img/concave.svg" }}
+    </div>
+
+    <button class="hamburger" type="button" aria-expanded="false" aria-label="{{ i18n "menu" }}">
+      {{ partial "svg.html" "img/concave.svg" }}
+      <span class="hamburger__top"></span>
+      <span class="hamburger__center"></span>
+      <span class="hamburger__bottom"></span>
+      {{ partial "svg.html" "img/concave.svg" }}
+    </button>
+  </div>
+  {{- if .IsHome }}
+  <div class="social-media-profiles d-none d-md-flex">{{ if site.Params.headerSocialMedia }}{{ partial "social-profiles.html" . }}{{ end }}</div>
+  {{- end }}
+</header>

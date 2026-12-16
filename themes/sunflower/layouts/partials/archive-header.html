@@ -1,0 +1,5 @@
+<header class="page-header">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- with .Content }}<h3 class="archive-description">{{ . }}</h3>{{ end }}
+  {{- with and (not .Content) .Description }}<h3 class="archive-description"><p>{{ . }}</p></h3>{{ end }}
+</header>

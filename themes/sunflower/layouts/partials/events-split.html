@@ -1,0 +1,11 @@
+{{- /* Returns dict "upcoming" "past" for all events, evaluated at build time. */ -}}
+{{- $all := where (where site.RegularPages "Section" site.Params.eventsSection) "Params.event_from" "!=" nil -}}
+{{- $now := now -}}
+{{- $up := slice -}}
+{{- $past := slice -}}
+{{- range $all -}}
+  {{- $end := time.AsTime (or .Params.event_until .Params.event_from) -}}
+  {{- if and (not .Params.event_until) (eq ($end.Format "15:04") "00:00") }}{{ $end = $end.AddDate 0 0 1 }}{{ end -}}
+  {{- if ge $end.Unix $now.Unix }}{{ $up = $up | append . }}{{ else }}{{ $past = $past | append . }}{{ end -}}
+{{- end -}}
+{{- return (dict "upcoming" (sort $up "Params.event_from" "asc") "past" (sort $past "Params.event_from" "desc")) -}}
