@@ -52,7 +52,7 @@ Nicolas Gallagher and Jonathan Neal https://necolas.github.io/normalize.css/
 --------------------------------------------------------------*/
 
 
-@import "bootstrap/scss/bootstrap";
+@import "vendor/bootstrap/bootstrap";
 @import "variables";
 @import "abstracts/abstracts";
 @import "themes";
@@ -112,10 +112,10 @@ Nicolas Gallagher and Jonathan Neal https://necolas.github.io/normalize.css/
 --------------------------------------------- */
 $fa-font-path: "#{$sunflower-vndr-path}/@fortawesome/fontawesome-free/webfonts";
 
-@import "@fortawesome/fontawesome-free/scss/fontawesome";
-@import "@fortawesome/fontawesome-free/scss/regular";
-@import "@fortawesome/fontawesome-free/scss/solid";
-@import "@fortawesome/fontawesome-free/scss/brands";
+@import "vendor/fontawesome/fontawesome";
+@import "vendor/fontawesome/regular";
+@import "vendor/fontawesome/solid";
+@import "vendor/fontawesome/brands";
 
 /* Fork Awesome for some extra icons (pixelfed, peertube)
 --------------------------------------------- */

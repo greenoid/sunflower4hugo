@@ -10,33 +10,44 @@ German demo site (`content/`, `hugo.toml`, `assets/images/`).
 
 ## Requirements
 
-| Tool | Why | openSUSE Tumbleweed |
-|------|-----|---------------------|
-| Hugo ≥ 0.158 | site generator | `sudo zypper install hugo` |
-| Dart Sass | Hugo compiles the theme's SCSS with it (`css.Sass`) | see below – there is no zypper package |
-| Node.js + npm | fetches Bootstrap and Font Awesome SCSS sources | `sudo zypper install nodejs-default npm-default` |
+Only two executables are needed, both written in Go and both single static files:
 
-`sassc` from zypper is **not** enough: it is LibSass, which Hugo no longer uses.
+| Tool | Why | Where to get it |
+|------|-----|-----------------|
+| Hugo ≥ 0.158 | site generator | `sudo zypper install hugo` (openSUSE Tumbleweed) |
+| `sass` | Hugo compiles the theme's SCSS with it (`css.Sass`) | [go-sass](https://github.com/bancek/go-sass), a Go port of Dart Sass, installed under the name `sass` |
 
-### Dart Sass (one time)
+No Node.js, npm or Dart is required. Bootstrap's and Font Awesome's SCSS sources are vendored in
+`themes/sunflower/assets/scss/vendor/` (see the README there).
 
-```sh
-mkdir -p ~/.local/opt ~/.local/bin
-cd ~/.local/opt
-curl -L https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-x64.tar.gz | tar xz
-ln -sf ~/.local/opt/dart-sass/sass ~/.local/bin/sass
-sass --version        # must print 1.109.0; make sure ~/.local/bin is in $PATH
-```
+### Installing `sass` (go-sass, one time)
 
-(Any newer Dart Sass release works as well. Check the
-[releases page](https://github.com/sass/dart-sass/releases).)
-
-### Bootstrap and Font Awesome sources (once per checkout)
+Hugo only runs an executable called `sass`, so the go-sass binary is installed under that name:
 
 ```sh
-cd ~/dev/sunflower/hugo
-npm install          # installs bootstrap and @fortawesome/fontawesome-free into node_modules/
+mkdir -p ~/.local/bin && cd "$(mktemp -d)"
+V=1.108.2
+curl -LO https://github.com/bancek/go-sass/releases/download/v$V/go-sass-$V-linux-x64.tar.gz
+curl -LO https://github.com/bancek/go-sass/releases/download/v$V/go-sass-$V-checksums.txt
+sha256sum -c --ignore-missing go-sass-$V-checksums.txt        # must say: OK
+tar xzf go-sass-$V-linux-x64.tar.gz
+install -m 755 go-sass ~/.local/bin/sass
+sass --version                                               # 1.108.2 (make sure ~/.local/bin is in $PATH)
 ```
+
+Prefer to build it yourself? With Go and gcc installed:
+`git clone https://github.com/bancek/go-sass && cd go-sass && go build -tags cgomath -trimpath -o ~/.local/bin/sass ./cmd/go-sass`
+(the `cgomath` tag is what the release binaries use for exact Dart Sass math).
+
+On other systems pick the matching archive from the
+[release page](https://github.com/bancek/go-sass/releases).
+
+**Verified:** with go-sass 1.108.2 and with the reference Dart Sass 1.108.2, the theme's stylesheet
+(expanded and compressed, including source maps and warnings) and the complete `public/` tree of this
+demo site are byte-for-byte identical.
+Dart Sass (`sass` from the [Dart Sass releases](https://github.com/sass/dart-sass/releases)) still works as a
+drop-in replacement if you prefer it. Note that `hugo env` does not list go-sass among the transpilers; that is
+cosmetic, builds work.
 
 ## Build and preview
 
@@ -158,7 +169,7 @@ page-list blocks, lightbox, Mastodon share dialog, e-mail scrambler, admin/edito
 
 ```
 themes/sunflower/
-  assets/scss/        SCSS of the WordPress theme (imports Bootstrap and Font Awesome from node_modules)
+  assets/scss/        SCSS of the WordPress theme; vendor/ holds Bootstrap 5.3 and Font Awesome 6 SCSS
   assets/css/         WordPress block-library CSS + replacement for the theme.json global styles
   assets/js/          frontend scripts without jQuery (menu, sticky header, fade-in, sliders, accordion)
   assets/img/         SVGs that are inlined into the page

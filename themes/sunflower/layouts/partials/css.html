@@ -1,4 +1,4 @@
-{{- $sassOpts := dict "targetPath" "css/style.css" "includePaths" (slice "node_modules") "silenceDeprecations" (slice "import" "global-builtin" "color-functions" "if-function" "slash-div") -}}
+{{- $sassOpts := dict "targetPath" "css/style.css" "silenceDeprecations" (slice "import" "global-builtin" "color-functions" "if-function" "slash-div") -}}
 {{- if hugo.IsProduction }}{{ $sassOpts = merge $sassOpts (dict "outputStyle" "compressed") }}{{ end -}}
 {{- $style := resources.Get "scss/style.scss" | css.Sass $sassOpts -}}
 {{- $wp := slice (resources.Get "css/wp-block-library.css") (resources.Get "css/wp-global.css") | resources.Concat "css/wp-blocks.css" -}}
